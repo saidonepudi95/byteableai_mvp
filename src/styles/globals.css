@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root theme */
+:root {
+  color-scheme: dark;
+  --primary: #9E7FFF;
+  --accent: #38bdf8;
+}
+
+/* Global Background */
+body {
+  background: radial-gradient(circle at 10% 20%, #1f1f2e, #0f0f18);
+  color: white;
+  font-family: Inter, system-ui, sans-serif;
+  @apply antialiased selection:bg-purple-500/30;
+}
+
+/* Decorative background glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(158,127,255,0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(56,189,248,0.15), transparent 40%);
+  z-index: -1;
+}
+
+/* Components */
+@layer components {
+
+  /* Glass panel cards */
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 p-6;
+    background: rgba(30, 30, 40, 0.65);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    transition: all 0.25s ease;
+  }
+
+  .glass-panel:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 40px rgba(0,0,0,0.6);
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    background: linear-gradient(135deg,#9E7FFF,#38bdf8);
+    @apply text-white px-6 py-2.5 rounded-xl font-bold;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(158,127,255,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(158,127,255,0.45);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  /* Inputs */
+  input {
+    @apply bg-[#1f1f2a] border border-white/10 text-white rounded-xl px-4 py-2;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #9E7FFF;
+    box-shadow: 0 0 0 1px rgba(158,127,255,0.3);
+  }
+
+  /* Sidebar style */
+  .sidebar {
+    background: rgba(20,20,30,0.85);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* Hover links */
+  .nav-item {
+    @apply px-4 py-2 rounded-lg transition-all;
+  }
+
+  .nav-item:hover {
+    background: rgba(158,127,255,0.1);
+  }
+
+  /* Scrollbars */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.3);
+  }
+}
+
+/* Animations */
+.animate-in {
+  animation-duration: 0.5s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+/* subtle card entrance */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease;
+}

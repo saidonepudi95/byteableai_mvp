@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina | Ad Agency CRM</title>
+    
+    <!-- 1. Aggressive Inspector Neutralization -->
+    <script>
+      (function() {
+        // Mock the inspector functions immediately
+        window.__BYTE_INSPECTOR_ACTIVE__ = false;
+        window.setInspectorActive = function() { return false; };
+        
+        // Prevent the inspector from adding its specific classes/attributes
+        const originalSetAttribute = Element.prototype.setAttribute;
+        Element.prototype.setAttribute = function(name, value) {
+          if (name === 'data-element' || (value && value.includes('inspector-highlight'))) {
+            return;
+          }
+          return originalSetAttribute.apply(this, arguments);
+        };
+
+        // 2. Mutation Observer to strip wrappers before they render
+        const observer = new MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            for (const node of mutation.addedNodes) {
+              if (node.nodeType === 1) { // Element node
+                if (node.classList.contains('__byteSelectedElement__') || node.classList.contains('inspector-highlight')) {
+                  // Unwrap the content if it's a wrapper, or just remove it
+                  const parent = node.parentNode;
+                  if (parent) {
+                    while (node.firstChild) {
+                      parent.insertBefore(node.firstChild, node);
+                    }
+                    parent.removeChild(node);
+                  }
+                }
+              }
+            }
+          }
+        });
+
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class', 'data-element']
+        });
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
